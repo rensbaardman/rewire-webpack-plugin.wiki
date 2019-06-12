@@ -117,3 +117,48 @@ TypeError: dep.getResourceIdentifier is not a function
 ### Solution
 Replace `dribba/rewire-webpack` with `rewire-webpack-plugin`.
 
+## Running the generated bundle while rewire() was called inappropriately
+
+This happens in any of the following situations (see [README](https://github.com/rensbaardman/rewire-webpack-plugin/blob/master/README.md#limitations) for limitations)
+
+- if the variable into which `rewire` was `require`d is not called `rewire`
+- if you run `rewire()` on anything else than a plain string (e.g. a variable containing a string, or a template string)
+
+In Firefox, it will display as:
+
+```
+TypeError: __webpack_require__.m[moduleId] is undefined (null.js line 97 > eval:16:2)
+```
+
+In Chrome:
+
+```
+Uncaught TypeError: Cannot read property 'call' of undefined (rewire.web.js:16)
+    at rewire (rewire.web.js:16)
+    at eval (dynamic-rewire.js:13)
+    at Object../dynamic-rewire.js (null.js:108)
+    at __webpack_require__ (null.js:20)
+    at null.js:84
+    at null.js:87
+```
+
+When running the generated code in Node.js:
+
+```
+webpack:///./lib/rewire.web.js?:16
+	__webpack_require__.m[moduleId].call(
+	                                ^
+
+TypeError: Cannot read property 'call' of undefined
+    at rewire (webpack:///./lib/rewire.web.js?:16:34)
+    at ...
+```
+
+### Solution
+
+Correct usage:
+
+```
+const rewire = require('rewire');
+const my_lib = rewire('./src/my_lib.js');
+```
