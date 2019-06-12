@@ -83,3 +83,37 @@ module.exports = {
 };
 ```
 
+## Bundling with webpack, while using `rewire-webpack` as a plugin
+This happens even if the script you are trying to bundle does not `require` rewire.
+
+```
+Cannot read property 'plugin' of undefined
+(node:9306) DeprecationWarning: Tapable.plugin is deprecated. Use new API on `.hooks` instead
+```
+
+### Solution
+Replace `rewire-webpack` with `rewire-webpack-plugin`.
+
+## Bundling with webpack, while using `dribba/rewire-webpack` as a plugin
+When using the fork `dribba/rewire-webpack` and the script you are trying to bundle does not `require` rewire:
+```
+(node:9904) DeprecationWarning: Tapable.plugin is deprecated. Use new API on `.hooks` instead
+(node:9904) DeprecationWarning: webpack: Using compiler.resolvers.normal is deprecated.
+Use compiler.resolverFactory.plugin("resolver normal", resolver => {
+  resolver.apply(/* … */);
+}); instead.
+(node:9904) DeprecationWarning: Tapable.apply is deprecated. Call apply on the plugin directly instead
+(node:9904) DeprecationWarning: Resolver: The callback argument was splitted into resolveContext and callback.
+(node:9904) DeprecationWarning: Resolver#doResolve: The type arguments (string) is now a hook argument (Hook). Pass a reference to the hook instead.
+```
+
+Additional errors when you also try to call `rewire()` in your script:
+
+```
+TypeError: dep.getResourceIdentifier is not a function
+	at ...
+```
+
+### Solution
+Replace `dribba/rewire-webpack` with `rewire-webpack-plugin`.
+
