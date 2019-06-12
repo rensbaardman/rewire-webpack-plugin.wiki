@@ -69,7 +69,7 @@ Module not found: Error: Can't resolve 'fs' in 'xxx/node_modules/eslint/lib'
 ### Solution
 Add `rewire-webpack-plugin` to your webpack config:
 
-```
+```javascript
 // webpack.config.js
 
 const RewireWebpackPlugin = require("rewire-webpack-plugin");
@@ -124,7 +124,7 @@ This happens in any of the following situations (see [README](https://github.com
 - if the variable into which `rewire` was `require`d is not called `rewire`
 - if you run `rewire()` on anything else than a plain string (e.g. a variable containing a string, or a template string)
 
-In Firefox, it will display as:
+In Firefox, it throw the following error:
 
 ```
 TypeError: __webpack_require__.m[moduleId] is undefined (null.js line 97 > eval:16:2)
@@ -158,7 +158,7 @@ TypeError: Cannot read property 'call' of undefined
 
 Correct usage:
 
-```
+```javascript
 const rewire = require('rewire');
 const my_lib = rewire('./src/my_lib.js');
 ```
